@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Альметьевская энциклопедия | История и культура региона</title>
+    <meta name="description"
+        content="Альметьевская энциклопедия — уникальный интернет-ресурс об истории, культуре, персоналиях и населенных пунктах Альметьевского района.">
+    <meta name="keywords" content="Альметьевск, энциклопедия, история, культура, Татарстан, персоналии, краеведение">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #1e293b;
+            background: #fefefe;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 20px;
+            background: #0f5e3f;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            z-index: 100;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            top: 20px;
+        }
+
+        .header {
+            background: white;
+            border-bottom: 1px solid #eef2ff;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo-icon img {
+            height: 44px;
+            width: auto;
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0a2b1f;
+            margin: 0;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .search-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .search-form {
+            display: flex;
+            background: #f8fafc;
+            border-radius: 48px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+
+        .search-input {
+            padding: 10px 18px;
+            border: none;
+            background: transparent;
+            width: 260px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-btn {
+            background: none;
+            border: none;
+            padding: 0 18px;
+            cursor: pointer;
+            color: #1a9b6e;
+        }
+
+        .mobile-buttons {
+            display: none;
+            gap: 12px;
+        }
+
+        .mobile-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: url('./img/image\ 3.png') center/cover no-repeat;
+            margin-top: 0;
+            padding: 80px 0 0 0;
+            position: relative;
+            min-height: 580px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: left;
+            max-width: 700px;
+            padding: 40px 0 60px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            color: #e2f0ea;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #e8f0ed;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #0f5e3f;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #0f5e3f;
+        }
+
+        .hero-nav {
+            position: relative;
+            z-index: 2;
+            background: transparent;
+            padding: 20px 0 30px;
+            margin-top: auto;
+        }
+
+        .nav-lines {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-line-item {
+            flex: 1;
+            text-align: center;
+        }
+
+        .nav-line-item a {
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-line {
+            height: 2px;
+            background: rgba(26, 155, 110, 0.7);
+            margin-bottom: 10px;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .nav-line-item.active .nav-line {
+            background: #c06b4a;
+        }
+
+        .nav-line-item span {
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 0.3px;
+            transition: color 0.2s;
+            display: block;
+        }
+
+        .nav-line-item:hover .nav-line {
+            background: #c06b4a;
+        }
+
+        .nav-line-item:hover span {
+            color: white;
+        }
+
+        main {
+            padding: 60px 0;
+        }
+
+        .about-region {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 48px;
+            margin-bottom: 64px;
+            border: 1px solid #eef2ff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .about-region h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #0a2b1f;
+            margin-bottom: 24px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .about-region h2:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #1a9b6e;
+            border-radius: 2px;
+        }
+
+        .about-region p {
+            color: #334155;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .about-region .highlight {
+            background: #f0fdf4;
+            padding: 24px;
+            border-radius: 20px;
+            margin: 32px 0;
+            border-left: 4px solid #1a9b6e;
+        }
+
+        .about-region .highlight p {
+            margin-bottom: 0;
+            font-weight: 500;
+            color: #166534;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: #f8fafc;
+            padding: 24px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            background: #f1f5f9;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1a9b6e;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .editorial {
+            background: #f8fafc;
+            border-radius: 32px;
+            padding: 48px;
+            margin: 64px 0;
+            border-left: 6px solid #1a9b6e;
+        }
+
+        .editorial h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .editorial p {
+            color: #334155;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .editorial a {
+            color: #1a9b6e;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #1a9b6e;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid #1e293b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1024px) {
+            .nav-lines {
+                gap: 12px;
+            }
+
+            .nav-line-item span {
+                font-size: 11px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .hero {
+                min-height: 500px;
+                padding: 40px 0 0 0;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .hero-content {
+                text-align: center;
+                padding: 20px 0 30px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .search-wrapper {
+                display: none;
+            }
+
+            .mobile-buttons {
+                display: flex;
+            }
+
+            .nav-lines {
+                gap: 12px;
+            }
+
+            .nav-line-item {
+                min-width: calc(25% - 9px);
+            }
+
+            .nav-line-item span {
+                font-size: 9px;
+            }
+
+            .about-region {
+                padding: 32px;
+            }
+
+            .about-region h2 {
+                font-size: 28px;
+            }
+
+            .about-region p {
+                font-size: 16px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .editorial {
+                padding: 32px;
+            }
+
+            .editorial h3 {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary,
+            .btn-outline {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .nav-line-item {
+                min-width: calc(50% - 6px);
+            }
+
+            .nav-line-item span {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#main" class="skip-link">Перейти к основному контенту</a>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon"><img src="./img/image 1.png" alt="Татнефть"></div>
+                    <div class="logo-text">
+                        <h1>Альметьевская энциклопедия</h1>
+                        <p>история • культура • наследие</p>
+                    </div>
+                </a>
+
+                <div class="mobile-buttons">
+                    <button class="mobile-btn" id="mobileSearchBtn"><i class="fas fa-search"></i></button>
+                    <button class="mobile-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fas fa-book"></i> Электронная энциклопедия</span>
+                <h1>Сохраняя историю,<br>создаём будущее</h1>
+                <p>Уникальный интернет-ресурс, содержащий сведения об истории и культуре Альметьевского региона с
+                    древнейших времен до наших дней.</p>
+                <div class="hero-buttons">
+                    <a href="#about-region" class="btn-primary">Узнать больше →</a>
+                    <a href="#about" class="btn-outline">О проекте</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-nav">
+            <div class="container">
+                <div class="nav-lines">
+                    <div class="nav-line-item" data-section="almetevskiy-rayon">
+                        <a href="index.html">
+                            <div class="nav-line"></div>
+                            <span>Альметьевский район</span>
+                        </a>
+                    </div>
+                    <div class="nav-line-item" data-section="naselennie-punkti">
+                        <a href="naselenniye_punkty.html">
+                            <div class="nav-line"></div>
+                            <span>Населённые пункты</span>
+                        </a>
+                    </div>
+                    <div class="nav-line-item" data-section="istoriya">
+                        <a href="istoriya.html">
+                            <div class="nav-line"></div>
+                            <span>История</span>
+                        </a>
+                    </div>
+                    <div class="nav-line-item" data-section="kultura">
+                        <a href="kultura.html">
+                            <div class="nav-line"></div>
+                            <span>Культура</span>
+                        </a>
+                    </div>
+                    <div class="nav-line-item" data-section="proizvodstvo">
+                        <a href="proizvodstvo.html">
+                            <div class="nav-line"></div>
+                            <span>Производство</span>
+                        </a>
+                    </div>
+                    <div class="nav-line-item" data-section="sotsialnaya-sfera">
+                        <a href="sotsialnaya-sfera.html">
+                            <div class="nav-line"></div>
+                            <span>Социальная сфера</span>
+                        </a>
+                    </div>
+                    <div class="nav-line-item" data-section="personalii">
+                        <a href="personalii.html">
+                            <div class="nav-line"></div>
+                            <span>Персоналии</span>
+                        </a>
+                    </div>
+                    <div class="nav-line-item" data-section="spisok-sokrashcheniy">
+                        <a href="spisok-sokrashcheniy.html">
+                            <div class="nav-line"></div>
+                            <span>Список сокращений</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="main">
+        <div class="container">
+            <div id="about-region" class="about-region">
+                <h2>Альметьевский район</h2>
+                <p>Альметьевский район — один из крупнейших и наиболее развитых районов Республики Татарстан.
+                    Расположенный в юго-восточной части республики, район занимает площадь более 2,5 тысяч квадратных
+                    километров и является центром нефтедобывающей промышленности региона.</p>
+
+                <p>История района насчитывает не одно столетие. Первые поселения на этой территории появились еще в
+                    эпоху бронзы, о чем свидетельствуют многочисленные археологические находки. В XVIII–XIX веках земли
+                    современного Альметьевского района входили в состав Бугульминского уезда Оренбургской губернии, а
+                    затем Самарской губернии.</p>
+
+                <div class="highlight">
+                    <p><i class="fas fa-oil-can" style="margin-right: 12px; color: #1a9b6e;"></i> Особую роль в развитии
+                        района сыграло открытие в 1943 году Ромашкинского месторождения нефти — одного из крупнейших в
+                        мире. Именно с этого события началась новая эпоха в жизни края, превратившая его в центр
+                        нефтяной промышленности Татарстана.</p>
+                </div>
+
+                <p>Сегодня Альметьевский район — это динамично развивающаяся территория с развитой промышленной и
+                    социальной инфраструктурой. Здесь расположены крупнейшие предприятия нефтегазового комплекса,
+                    развито машиностроение, строительная индустрия, агропромышленный сектор.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">2 500+</div>
+                        <div class="stat-label">кв. км — площадь района</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">200 000+</div>
+                        <div class="stat-label">жителей</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1943</div>
+                        <div class="stat-label">год открытия нефти</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">80+</div>
+                        <div class="stat-label">населенных пунктов</div>
+                    </div>
+                </div>
+
+                <p>Богатое историческое и культурное наследие района находит отражение в многочисленных памятниках
+                    архитектуры, археологии, в традициях и обычаях народов, населяющих эту землю. Альметьевский район —
+                    родина выдающихся ученых, деятелей культуры, героев труда, чьи имена вписаны в историю не только
+                    Татарстана, но и всей России.</p>
+
+                <p>Природные богатства края, живописные ландшафты, чистые реки и озера делают Альметьевский район
+                    привлекательным для туризма и отдыха. Здесь каждый найдет что-то интересное для себя — от знакомства
+                    с историей нефтяной промышленности до погружения в традиционную культуру татарского народа.</p>
+            </div>
+
+            <div id="about" class="editorial">
+                <h3><i class="fas fa-book"></i> Уважаемый читатель!</h3>
+                <p>На сайте представлены энциклопедические и справочные статьи, посвященные истории и культуре
+                    Альметьевского района. Они написаны по материалам фонда «Альметьевская энциклопедия», действовавшего
+                    при НГДУ «Альметьевнефть» в 1995–2005 годах, а также на основе обновленных сведений, собранных
+                    творческой группой при Институте истории им. Ш. Марджани АН РТ в 2016–2019 годах.</p>
+                <p><strong>Ваши замечания, дополнения и исправления очень важны для нас.</strong> Просим направлять их
+                    по адресу <a href="mailto:Ruhiat@tatneft.ru">Ruhiat@tatneft.ru</a> или через форму «Дополнить
+                    энциклопедию».</p>
+                <p style="margin-top: 20px;">— <strong>Редакционная коллегия</strong></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>О проекте</h4>
+                    <p style="font-size: 14px; line-height: 1.6;">Альметьевская энциклопедия — уникальный краеведческий
+                        ресурс, созданный при поддержке ПАО «Татнефть».</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Разделы</h4>
+                    <ul>
+                        <li><a href="index.html">Альметьевский район</a></li>
+                        <li><a href="istoriya.html">История</a></li>
+                        <li><a href="kultura.html">Культура</a></li>
+                        <li><a href="personalii.html">Персоналии</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Информация</h4>
+                    <ul>
+                        <li><a href="spisok-sokrashcheniy.html">Список сокращений</a></li>
+                        <li><a href="#">Правовая информация</a></li>
+                        <li><a href="#">Конфиденциальность</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="mailto:Ruhiat@tatneft.ru">Ruhiat@tatneft.ru</a></li>
+                        <li><a href="#">Дополнить энциклопедию</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2006—2026 ПАО «Татнефть». Все права защищены.</p>
+                <p style="margin-top: 8px; font-size: 12px;">Альметьевская энциклопедия — сохраняя историю для будущих
+                    поколений</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Определяем текущую страницу и подсвечиваем активный пункт меню
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html'
+
+        const navLinks = document.querySelectorAll('.nav-line-item a')
+
+        navLinks.forEach(link => {
+            const href = link.getAttribute('href')
+            if (href === currentPage) {
+                const parentItem = link.closest('.nav-line-item')
+                if (parentItem) {
+                    parentItem.classList.add('active')
+                }
+            }
+        })
+
+        const searchBtn = document.getElementById('mobileSearchBtn')
+        const menuBtn = document.getElementById('mobileMenuBtn')
+
+        if (searchBtn) {
+            searchBtn.addEventListener('click', () => {
+                alert('Поиск по энциклопедии — введите запрос')
+            })
+        }
+
+        if (menuBtn) {
+            menuBtn.addEventListener('click', () => {
+                const navLines = document.querySelector('.nav-lines')
+                if (navLines) {
+                    navLines.style.display = navLines.style.display === 'flex' ? 'none' : 'flex'
+                }
+            })
+        }
+    </script>
+</body>
+
+</html>
